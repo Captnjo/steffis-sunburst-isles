@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070912" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Stefi's Isles" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Stefi's Sunburst Isles — 16-Bit Platformer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-viewport" role="region" aria-label="Stefi's Sunburst Isles game viewport">
+      <div class="canvas-stage">
+        <canvas
+          id="game-canvas"
+          width="480"
+          height="270"
+          aria-label="Stefi's Sunburst Isles gameplay canvas"
+        ></canvas>
+        <div class="scanline-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="top-right-fabs" role="group" aria-label="Leaderboard, Almanac, and Settings">
+        <button
+          id="leaderboard-btn"
+          class="top-fab leaderboard-fab"
+          type="button"
+          aria-label="Friends Leaderboard"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Leaderboard"
+        >
+          <svg class="pixel-icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="4" y="2" width="8" height="2" fill="#fff5a3" />
+            <rect x="4" y="4" width="8" height="4" fill="#ffd23f" />
+            <rect x="5" y="8" width="6" height="2" fill="#e69d18" />
+            <rect x="2" y="3" width="2" height="4" fill="#f7be2b" />
+            <rect x="12" y="3" width="2" height="4" fill="#f7be2b" />
+            <rect x="3" y="7" width="2" height="1" fill="#c98512" />
+            <rect x="11" y="7" width="2" height="1" fill="#c98512" />
+            <rect x="7" y="10" width="2" height="2" fill="#e69d18" />
+            <rect x="5" y="12" width="6" height="2" fill="#ffd23f" />
+            <rect x="4" y="14" width="8" height="1" fill="#a8640a" />
+            <rect x="6" y="4" width="2" height="3" fill="#fff9c4" />
+          </svg>
+        </button>
+        <button
+          id="almanac-btn"
+          class="top-fab almanac-fab"
+          type="button"
+          aria-label="Sunburst Almanac"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Sunburst Almanac"
+        >
+          <svg class="pixel-icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="1" width="11" height="14" fill="#140c24" />
+            <rect x="3" y="2" width="9" height="12" fill="#d9424b" />
+            <rect x="3" y="2" width="2" height="12" fill="#8f2131" />
+            <rect x="5" y="2" width="7" height="1" fill="#ff7a7a" />
+            <rect x="6" y="4" width="4" height="3" fill="#ffd84d" />
+            <rect x="7" y="5" width="2" height="1" fill="#fff7b8" />
+            <rect x="4" y="12" width="9" height="2" fill="#fff3cc" />
+            <rect x="4" y="13" width="9" height="1" fill="#d4be86" />
+            <rect x="12" y="3" width="2" height="10" fill="#140c24" />
+            <rect x="12" y="4" width="1" height="8" fill="#fff3cc" />
+            <rect x="10" y="12" width="2" height="3" fill="#4ceeff" />
+          </svg>
+        </button>
+        <button
+          id="settings-btn"
+          class="top-fab settings-fab"
+          type="button"
+          aria-label="Settings and Controls"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Settings &amp; Controls"
+        >
+          <svg class="pixel-icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="1" width="4" height="2" fill="#ffd84d" />
+            <rect x="6" y="13" width="4" height="2" fill="#c98512" />
+            <rect x="1" y="6" width="2" height="4" fill="#f7be2b" />
+            <rect x="13" y="6" width="2" height="4" fill="#c98512" />
+            <rect x="3" y="3" width="2" height="2" fill="#fff5a3" />
+            <rect x="11" y="3" width="2" height="2" fill="#f7be2b" />
+            <rect x="3" y="11" width="2" height="2" fill="#c98512" />
+            <rect x="11" y="11" width="2" height="2" fill="#a8640a" />
+            <rect x="4" y="3" width="8" height="10" fill="#f7be2b" />
+            <rect x="3" y="4" width="10" height="8" fill="#f7be2b" />
+            <rect x="5" y="3" width="6" height="1" fill="#fff7b8" />
+            <rect x="4" y="4" width="2" height="2" fill="#fff7b8" />
+            <rect x="5" y="12" width="6" height="1" fill="#a8640a" />
+            <rect x="6" y="6" width="4" height="4" fill="#140c24" />
+            <rect x="7" y="7" width="2" height="2" fill="#2c2454" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Native Landscape Floating Analog Thumbstick + Ghost Radial Thumb-Arc Controls -->
+      <div id="touch-controls" class="touch-controls" hidden aria-label="Touch gamepad controls">
+        <!-- Entire left half of screen spawns the dynamic floating 16-bit analog stick under thumb -->
+        <div
+          id="touch-move-zone"
+          class="touch-stick-zone"
+          role="application"
+          aria-label="Floating analog movement pad"
+        >
+          <div id="touch-stick-base" class="stick-base" aria-hidden="true">
+            <div class="stick-ring-outer"></div>
+            <div class="stick-crosshair"></div>
+            <span class="stick-dir-pip pip-l"></span>
+            <span class="stick-dir-pip pip-r"></span>
+            <span class="stick-dir-pip pip-d"></span>
+            <div id="touch-stick-knob" class="stick-knob"></div>
+          </div>
+        </div>
+
+        <!-- Right-thumb ergonomic radial arc (ultra-light translucent ghost overlay) -->
+        <div id="touch-right-cluster" class="touch-cluster touch-right">
+          <div class="radial-arc" role="group" aria-label="Action buttons">
+            <!-- Secondary Upper-Arc: Sprint / Carry / Context Solar Fire -->
+            <button
+              class="arc-btn arc-fire wimp-run-btn"
+              type="button"
+              data-action="run"
+              aria-label="Sprint, Carry Shell, or Fire Solar Bolt"
+            >
+              <svg class="pixel-icon icon-run" viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="3" width="2" height="10" fill="currentColor" />
+                <rect x="4" y="5" width="2" height="6" fill="currentColor" />
+                <rect x="6" y="7" width="1" height="2" fill="currentColor" />
+                <rect x="8" y="3" width="2" height="10" fill="currentColor" />
+                <rect x="10" y="5" width="2" height="6" fill="currentColor" />
+                <rect x="12" y="7" width="1" height="2" fill="currentColor" />
+              </svg>
+              <svg class="pixel-icon icon-fire" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="7" y="1" width="2" height="14" fill="currentColor" />
+                <rect x="1" y="7" width="14" height="2" fill="currentColor" />
+                <rect x="4" y="4" width="8" height="8" fill="currentColor" />
+                <rect x="6" y="6" width="4" height="4" fill="#ffffff" />
+              </svg>
+            </button>
+
+            <!-- Secondary Lower-Arc: Spin Jump -->
+            <button
+              class="arc-btn arc-spin"
+              type="button"
+              data-action="spin"
+              aria-label="Spin Jump"
+            >
+              <svg class="pixel-icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="5" y="3" width="6" height="2" fill="currentColor" />
+                <rect x="11" y="5" width="2" height="5" fill="currentColor" />
+                <rect x="5" y="11" width="6" height="2" fill="currentColor" />
+                <rect x="3" y="6" width="2" height="5" fill="currentColor" />
+                <rect x="9" y="1" width="2" height="2" fill="currentColor" />
+                <rect x="11" y="3" width="2" height="2" fill="currentColor" />
+              </svg>
+            </button>
+
+            <!-- Primary Anchor: Jump / Glide / Wall-Kick -->
+            <button
+              class="arc-btn arc-jump"
+              type="button"
+              data-action="jump"
+              aria-label="Jump, Glide, and Wall-Kick"
+            >
+              <svg class="pixel-icon" viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="7" y="3" width="2" height="2" fill="currentColor" />
+                <rect x="5" y="5" width="6" height="2" fill="currentColor" />
+                <rect x="3" y="7" width="10" height="2" fill="currentColor" />
+                <rect x="2" y="9" width="12" height="2" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional subtle portrait rotate prompt (dismissible, never blocks portrait play) -->
+      <div id="rotate-hint" class="rotate-hint" hidden role="status">
+        <span>ROTATE TO LANDSCAPE FOR FULLSCREEN</span>
+        <button id="rotate-hint-dismiss" type="button" aria-label="Dismiss rotate tip">✕</button>
+      </div>
+
+      <!-- Customize Touch Layout Floating Bar -->
+      <div id="touch-editor" class="touch-editor" hidden role="dialog" aria-label="Customize touch controls">
+        <div class="editor-title">DRAG ACTION ARC TO REPOSITION · LEFT HALF = FLOATING STICK</div>
+        <div class="editor-sliders">
+          <label>
+            SIZE
+            <input id="pad-size-range" type="range" min="0.75" max="1.35" step="0.05" value="1" />
+          </label>
+          <label>
+            OPACITY
+            <input id="pad-opacity-range" type="range" min="0.15" max="0.90" step="0.05" value="0.54" />
+          </label>
+          <label class="editor-check">
+            <input id="pad-autorun-toggle" type="checkbox" checked />
+            OUTER-RING SPRINT
+          </label>
+        </div>
+        <div class="editor-actions">
+          <button id="pad-reset-btn" class="ui-btn" type="button">RESET</button>
+          <button id="pad-done-btn" class="ui-btn is-accent" type="button">DONE</button>
+        </div>
+      </div>
+
+      <!-- Top-Right Settings & Controls Modal -->
+      <div
+        id="settings-modal"
+        class="modal-backdrop"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+      >
+        <div class="modal-sheet settings-sheet">
+          <div class="modal-header">
+            <div class="modal-title-group">
+              <h2 id="settings-title">Settings &amp; Controls</h2>
+              <span id="settings-slot-badge" class="slot-pill">SLOT 1</span>
+            </div>
+            <button id="settings-close" class="icon-close-btn" type="button" aria-label="Close settings">
+              ✕
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <!-- Game Speed (PACE) -->
+            <section class="settings-section">
+              <div class="section-label">Game Speed (PACE)</div>
+              <div id="settings-pace-group" class="segmented-grid pace-grid" role="group" aria-label="Game speed tiers">
+                <button class="seg-btn" type="button" data-speed-index="0">CHILL 0.5×</button>
+                <button class="seg-btn" type="button" data-speed-index="1">CRUISE 0.75×</button>
+                <button class="seg-btn is-selected" type="button" data-speed-index="2">NORMAL 1×</button>
+                <button class="seg-btn" type="button" data-speed-index="3">FAST 1.5×</button>
+                <button class="seg-btn" type="button" data-speed-index="4">TURBO 2×</button>
+              </div>
+            </section>
+
+            <!-- Audio & Screen FX -->
+            <section class="settings-section">
+              <div class="section-label">Audio &amp; Display</div>
+              <div class="toggle-row">
+                <button id="settings-mute-btn" class="ui-btn toggle-btn is-on" type="button" aria-pressed="true">
+                  SFX &amp; MUSIC: ON
+                </button>
+                <button id="settings-trippy-btn" class="ui-btn toggle-btn is-trippy" type="button" aria-pressed="true">
+                  TRIPPY SCREEN FX: ON
+                </button>
+                <button id="settings-fullscreen-btn" class="ui-btn toggle-btn" type="button" aria-pressed="false">
+                  FULLSCREEN LANDSCAPE
+                </button>
+              </div>
+            </section>
+
+            <!-- Colorblind-Friendly Visual Mode -->
+            <section class="settings-section">
+              <div class="section-label">Colorblind-Friendly Mode</div>
+              <div id="settings-colorblind-group" class="segmented-grid pace-grid" role="group" aria-label="Colorblind display mode">
+                <button class="seg-btn is-selected" type="button" data-cb-mode="off">STANDARD</button>
+                <button class="seg-btn" type="button" data-cb-mode="deuteranopia">RED-GREEN</button>
+                <button class="seg-btn" type="button" data-cb-mode="protanopia">RED-WEAK</button>
+                <button class="seg-btn" type="button" data-cb-mode="tritanopia">BLUE-YELLOW</button>
+                <button class="seg-btn" type="button" data-cb-mode="high_contrast">HI-CONTRAST</button>
+              </div>
+            </section>
+
+            <!-- Touch Gamepad -->
+            <section class="settings-section">
+              <div class="section-label">Touch Gamepad</div>
+              <div class="pad-settings-row">
+                <div id="settings-pad-group" class="segmented-grid pad-mode-grid" role="group" aria-label="Touch gamepad visibility">
+                  <button class="seg-btn is-selected" type="button" data-pad-mode="auto">AUTO</button>
+                  <button class="seg-btn" type="button" data-pad-mode="on">ON</button>
+                  <button class="seg-btn" type="button" data-pad-mode="off">OFF</button>
+                </div>
+                <button id="settings-customize-pad" class="ui-btn is-accent" type="button">
+                  Customize Layout
+                </button>
+              </div>
+            </section>
+
+            <!-- Game Actions -->
+            <section class="settings-section">
+              <div class="section-label">Game Actions</div>
+              <div class="actions-grid">
+                <button id="action-resume" class="ui-btn is-primary" type="button">Resume</button>
+                <button id="action-restart" class="ui-btn" type="button">Restart Stage</button>
+                <button id="action-tutorial" class="ui-btn is-accent" type="button">Replay Tutorial</button>
+                <button id="action-map" class="ui-btn" type="button">Quit to World Map</button>
+                <button id="action-saves" class="ui-btn is-warn" type="button">Switch Save Slot / Title</button>
+              </div>
+            </section>
+
+            <!-- Controls Panel -->
+            <section class="settings-section controls-section">
+              <div class="section-label">Controls Guide</div>
+              <div class="controls-columns">
+                <div class="control-col">
+                  <h3>Keyboard</h3>
+                  <ul>
+                    <li><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> Move &amp; Steer</li>
+                    <li><kbd>Z</kbd> / <kbd>Space</kbd> / <kbd>K</kbd> Jump, Glide &amp; Wall-Kick</li>
+                    <li><kbd>X</kbd> / <kbd>Shift</kbd> / <kbd>J</kbd> Run, Carry Shell &amp; Tap to Fire Solar Bolt</li>
+                    <li><kbd>F</kbd> Fire Solar Bolt (splits into 2 prism sparks on hit!)</li>
+                    <li><kbd>C</kbd> / <kbd>L</kbd> Spin Jump (shatters bricks, spiky foes &amp; ghosts!)</li>
+                    <li><kbd>↓</kbd> / <kbd>S</kbd> Crouch &nbsp;·&nbsp; <kbd>Tab</kbd> Drop Reserve</li>
+                    <li><kbd>[</kbd><kbd>]</kbd> Pace &nbsp;·&nbsp; <kbd>M</kbd> Mute &nbsp;·&nbsp; <kbd>P</kbd>/<kbd>Esc</kbd> Pause</li>
+                  </ul>
+                </div>
+                <div class="control-col">
+                  <h3>Touch Gestures</h3>
+                  <ul>
+                    <li><strong>Left Half (Floating Stick)</strong> Touch anywhere to spawn analog stick; push outer ring to sprint, down to crouch</li>
+                    <li><strong>▲ (Primary)</strong> Jump, Glide (hold in air) &amp; Wall-Kick</li>
+                    <li><strong>↻</strong> Spin Jump &nbsp;·&nbsp; <strong>» / ✦</strong> Run, Carry Shell &amp; Fire Solar Bolt</li>
+                    <li><strong>Top Reserve Box</strong> Tap HUD box to drop item</li>
+                    <li><strong>World Map</strong> Tap stage nodes &amp; world arrows</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Slot Save Game Picker Overlay -->
+      <div
+        id="save-picker-modal"
+        class="modal-backdrop"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="save-picker-title"
+      >
+        <div class="modal-sheet save-picker-sheet">
+          <div class="modal-header">
+            <div class="modal-title-group">
+              <h2 id="save-picker-title">Select Save File</h2>
+              <span class="slot-pill">AUTO-SAVE ON</span>
+            </div>
+            <button id="save-picker-close" class="icon-close-btn" type="button" aria-label="Back">
+              ✕
+            </button>
+          </div>
+
+          <div id="save-slots-list" class="save-slots-list" role="listbox" aria-label="Save slots"></div>
+
+          <div class="save-picker-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> Select</span>
+            <span><kbd>Enter</kbd> / Tap Play</span>
+            <span><kbd>Esc</kbd> Back</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

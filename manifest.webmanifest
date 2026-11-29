@@ -1,0 +1,26 @@
+{
+  "name": "Stefi's Sunburst Isles",
+  "short_name": "Stefi's Isles",
+  "description": "Stefi's original 16-bit SNES-style 2D platformer with 4 worlds, Solar Bloom, Dream Surges, and floating touch controls.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0d17",
+  "theme_color": "#1b1f38",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
